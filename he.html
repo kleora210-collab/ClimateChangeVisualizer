@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Climate Change Impact Visualizer</title>
+  <link rel="stylesheet" href="he.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/lib/marked.umd.js"></script>
+</head>
+<body>
+  <header>
+    <span class="logo" style="font-size: 72px; display: inline-block; vertical-align: middle;">🌍</span>
+    <h1>Climate Change Impact Visualizer</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="he.html">Explore</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h2>Explore Climate Data</h2>
+      <hr style="max-width: 400px; margin: 1.5em auto; border: none; border-top: 2px solid #b8b09c;" />
+      <p>Select a country or region to view key climate change indicators and trends.</p>
+      <div class="input-group">
+        <input id="input" type="text" autocomplete="off" placeholder="Search for a region..." />
+        <button id="button">Explore</button>
+      </div>
+    </section>
+
+    <section class="details" id="detailsSection">
+      <div class="details-box" style="border: none; border-radius: 0; background: #e0f4f5; padding: 1em; box-shadow: 0 2px 8px rgba(120,160,150,0.08); margin-bottom: 2em;">
+        <div class="detail-card">
+          <div id="weatherDetail">Enter a region above to view details.</div>
+        </div>
+        <div class="detail-card">
+          <div id="temperatureDetail"></div>
+        </div>
+        <div class="detail-card">
+          <div id="seaLevelDetail"></div>
+        </div>
+        <div class="detail-card">
+          <div id="emissionsDetail"></div>
+        </div>
+        <div class="detail-card">
+          <div id="impactDetail"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="charts">
+      <div class="card">
+        <h3>Temperature Over Time</h3>
+        <canvas id="tempChart"></canvas>
+      </div>
+
+      <div class="card">
+        <h3>Sea Level Rise Projection</h3>
+        <canvas id="seaChart"></canvas>
+      </div>
+
+      <div class="card">
+        <h3>Emissions Data</h3>
+        <canvas id="emissionsChart"></canvas>
+      </div>
+
+      <div class="card">
+        <h3>Biodiversity Loss</h3>
+        <canvas id="biodiversityChart"></canvas>
+      </div>
+    </section>
+
+    <section class="summary">
+      <div id="output">Enter a region above to view summary insights.</div>
+    </section>
+
+    <section class="sources" id="sourcesSection" style="margin: 2em 0 0 0;">
+      <button id="toggleSourcesBtn" style="margin-bottom: 0.5em;">Show Sources</button>
+      <div id="sourcesBox" style="display:none; border: 1px solid #b8b09c; border-radius: 8px; background: #f8f7f3; padding: 1em; box-shadow: 0 2px 8px rgba(120,160,150,0.08);">
+        <h4 style="margin-top:0;">Sources</h4>
+        <div id="sourcesContent">No sources yet.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>| Made with Data sourced from NASA, NOAA, and IPCC |</p>
+  </footer>
+
+  <script src="he.js"></script>
+</body>
+</html>
